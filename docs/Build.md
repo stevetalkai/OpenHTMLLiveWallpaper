@@ -12,7 +12,7 @@ python3 tools/check.py
 
 ## macOS
 
-Use a Mac with Xcode and XcodeGen. The app targets macOS 13 and later. The test bundle requires macOS 14 or later. The checked-in project definition is `macOS/project.yml`. Regenerate the Xcode project after adding files.
+Use a Mac with Xcode and XcodeGen. The app targets macOS 13 and later. The test bundle requires macOS 14 or later. The checked-in project definition is `macOS/project.yml`. Regenerate the Xcode project after adding files. Local ad-hoc builds use a separate bundle ID ending in `.local`. This keeps the test wallpaper, preferences and sandbox separate from the signed release. If you previously ran a local build from the 1.0.0 tag, macOS may ask whether the signed app can access that build’s data.
 
 ```sh
 cd macOS
@@ -31,7 +31,7 @@ xcodebuild -project OpenHTMLLiveWallpaper.xcodeproj -scheme OpenHTMLLiveWallpape
   -configuration Debug -destination 'platform=macOS' -derivedDataPath ../build/mac test
 ```
 
-For distribution under your own identity, set `DEVELOPMENT_TEAM` and `SIGN_IDENTITY` in the shell. Use your own bundle identifier when publishing a fork. The Xcode account must have permission to notarize apps for that team.
+For distribution under your own identity, set `DEVELOPMENT_TEAM` and `SIGN_IDENTITY` in the shell. Set `APP_BUNDLE_ID` to your own bundle identifier when publishing a fork. The Xcode account must have permission to notarize apps for that team.
 
 ```sh
 tools/mac-archive.sh
