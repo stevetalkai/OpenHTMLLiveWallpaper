@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<style>html,body,iframe{width:100%;height:100%;margin:0;border:0;overflow:hidden;background:#091939}iframe{display:block}</style>
+<body>
+<iframe id="stage" title="Wallpaper" sandbox="allow-scripts" allow="camera 'none'; microphone 'none'; geolocation 'none'; clipboard-read 'none'; clipboard-write 'none'; display-capture 'none'; autoplay 'none'; fullscreen 'none'"></iframe>
+<script type="text/plain" id="payload">__WALLPAPER_BASE64__</script>
+<script>
+'use strict';
+// The artwork runs in an opaque origin. Never interpolate raw user HTML into this document.
+const frame = document.querySelector('#stage');
+const encoded = document.querySelector('#payload');
+let source = new TextDecoder('utf-8', {fatal: true}).decode(
+    Uint8Array.from(atob(encoded.textContent), c => c.charCodeAt(0)));
+encoded.remove();
+let state = {paused:false, fps:30};
+// WebKit may suspend native animation callbacks inside cross-origin frames.
+// Drive them from the visible top-level page, with one outstanding request.
+let scheduled = false, nextFrame = 0;
+function deliver(time) {
+  if (state.paused) { scheduled = false; return; }
+  if (time < nextFrame - 1) { requestAnimationFrame(deliver); return; }
+  nextFrame = time + 1000/state.fps;
+  scheduled = false;
+  frame.contentWindow.postMessage({frame:time}, '*');
+}
+window.wallStatus = 'loading';
+window.setPlayback = (paused, fps=30) => {
+  state = {paused:!!paused, fps:Math.min(60,Math.max(1,Number(fps)||30))};
+  frame.contentWindow.postMessage(state,'*');
+};
+window.addEventListener('message', event => {
+  if (event.source !== frame.contentWindow) return;
+  if (event.data === 'tick' && !scheduled && !state.paused) {
+    scheduled = true;
+    requestAnimationFrame(deliver);
+  }
+  if (event.data === 'failed') window.wallStatus = 'failed';
+  if (event.data === 'ready' && window.wallStatus === 'loading') {
+    window.wallStatus = 'ready';
+    frame.contentWindow.postMessage(state,'*');
+  }
+});
+// This function is serialized into the isolated child, before any artwork script.
+function bootstrap() {
+  window.wallpaperNativeHost = true;
+  const send = message => parent.postMessage(message, '*');
+  let ready = false, paused = false, fps = 30, tick = 0, last = -Infinity;
+  let size = innerWidth + ':' + innerHeight;
+  const callbacks = new Map();
+  let serial = 0;
+  function schedule() {
+    if (!paused && callbacks.size && !tick) { tick = 1; send('tick'); }
+  }
+  function draw(time) {
+    tick = 0;
+    if (!paused && time - last >= 1000/fps - 1) {
+      last = time;
+      for (const [key,fn] of Array.from(callbacks)) {
+        if (callbacks.delete(key)) {
+          try { fn(time); } catch { send('failed'); }
+        }
+      }
+    }
+    schedule();
+  }
+  window.requestAnimationFrame = fn => {
+    callbacks.set(++serial, fn); schedule(); return serial;
+  };
+  window.cancelAnimationFrame = id => callbacks.delete(id);
+  function update() {
+    const hidden = paused || document.hidden;
+    const api = window.wallpaperEffect;
+    for (const [method,value] of [['setPaused',hidden],['setFrameRate',fps],['setInteractionEnabled',true]]) {
+      try { api?.[method]?.(value); } catch {}
+    }
+    if (hidden) tick = 0;
+    if (!hidden) schedule();
+    for (const a of document.getAnimations()) {
+      if (hidden && a.playState === 'running') { a.pause(); a.wallPaused = true; }
+      else if (!hidden && a.wallPaused) { a.play(); a.wallPaused = false; }
+    }
+  }
+  window.addEventListener('message',e => {
+    if (e.source !== parent) return;
+    if (typeof e.data?.frame === 'number') {
+      const current = innerWidth + ':' + innerHeight;
+      if (size !== current) { size = current; dispatchEvent(new Event('resize')); }
+      draw(e.data.frame);
+      return;
+    }
+    if (typeof e.data?.paused !== 'boolean') return;
+    paused=e.data.paused; fps=e.data.fps; update();
+  });
+  document.addEventListener('visibilitychange',update);
+  window.addEventListener('error',e => {
+    if (!ready && (e instanceof ErrorEvent || ['IMG','LINK','SCRIPT'].includes(e.target?.tagName))) send('failed');
+  },true);
+  window.addEventListener('unhandledrejection',() => { if (!ready) send('failed'); });
+  window.addEventListener('load',() => {
+    update();
+    setTimeout(() => {ready=true; send('ready')},160);
+  });
+  for (const name of ['RTCPeerConnection','webkitRTCPeerConnection','WebTransport','open']) {
+    try {Object.defineProperty(window,name,{value:undefined,configurable:false})} catch {}
+  }
+  document.addEventListener('click',e => {
+    if (e.target.closest?.('a,area,input[type=file]')) e.preventDefault();
+  },true);
+  document.addEventListener('contextmenu',e => e.preventDefault(),true);
+}
+const header = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+  '<meta http-equiv="Content-Security-Policy" content="frame-src \'none\'; form-action \'none\'; base-uri \'none\'">' +
+  '<style>html,body{margin:0;width:100%;height:100%;overflow:hidden}</style>' +
+  '<script>(' + bootstrap.toString() + ')()<\/script>';
+frame.srcdoc = header + source.replace(/^\s*<!doctype html\s*>/i,'');
+source = '';
+</script>
+</body>
+</html>

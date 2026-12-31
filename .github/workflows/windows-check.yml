@@ -1,0 +1,28 @@
+name: Manual Windows playback check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          dotnet-version: '10.0.x'
+      - name: Publish a portable x64 app
+        run: ./tools/windows-publish.ps1
+      - name: Import and render the offline sample in WebView2
+        run: ./tools/windows-check.ps1
+      - name: Check desktop attachment if Windows Explorer is running
+        shell: pwsh
+        run: |
+          if (Get-Process -Name explorer -ErrorAction SilentlyContinue) {
+            ./tools/windows-check.ps1 -CheckDesktop
+          } else {
+            Write-Host 'This worker has no interactive Explorer desktop. Desktop check skipped.'
+          }

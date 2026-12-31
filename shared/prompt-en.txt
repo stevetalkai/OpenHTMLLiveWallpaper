@@ -1,0 +1,5 @@
+Use my image to create a live wallpaper. Deliver one downloadable UTF-8 file named wallpaper.html, up to 16 MiB. Embed the actual image as a data URL and inline all CSS and JavaScript. It should play offline in an empty folder. No other files, external libraries, network, storage, external pages, audio, dialogs, downloads, permissions, eval or workers.
+
+Keep the composition and camera still. Animate one or two small, precisely masked regions such as the reflections on a lake or drifting mist. Keep buildings and shorelines steady. Avoid whole-image zooms and warps. Make the motion gentle and seamless. Fill portrait and landscape windows without stretching. Keep the subject in view and the animation aligned on resize. No text, controls or scrollbars.
+
+Use requestAnimationFrame at up to 30 fps. Expose window.wallpaperEffect with setPaused(boolean) and setFrameRate(fps). Stop drawing when hidden, resume smoothly and support a sandboxed iframe without same-origin access. Optional interactions should work with both touch and mouse. Provide the complete working file. Test it offline and say what could not be verified.

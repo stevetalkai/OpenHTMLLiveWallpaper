@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="night" x2=".32" y2="1">
+      <stop stop-color="#0a163e"/><stop offset=".53" stop-color="#3057c7"/><stop offset="1" stop-color="#40ced3"/>
+    </linearGradient>
+    <linearGradient id="tide" x1="0" y1="0" x2="1" y2=".38">
+      <stop stop-color="#70f7f1"/><stop offset="1" stop-color="#1ba6ee"/>
+    </linearGradient>
+    <linearGradient id="sun" x2=".1" y2="1">
+      <stop stop-color="#fffbda"/><stop offset="1" stop-color="#ff9765"/>
+    </linearGradient>
+    <clipPath id="mask"><rect width="1024" height="1024" rx="232"/></clipPath>
+  </defs>
+  <g clip-path="url(#mask)">
+    <path fill="url(#night)" d="M0 0H1024V1024H0Z"/>
+    <circle cx="631" cy="375" r="184" fill="url(#sun)"/>
+    <path d="M209 246q56 0 64-68 6 68 65 68-59 3-65 68-8-65-64-68" fill="#edfcff"/>
+    <path d="M-30 385C290 300 295 781 1054 385V1080H-30Z" fill="#154196"/>
+    <path d="M-30 499C230 350 439 946 1054 462V1080H-30Z" fill="url(#tide)"/>
+    <path d="M-30 765C340 467 543 1005 1054 562V1080H-30Z" fill="#14285f"/>
+    <path d="M-30 843C395 524 551 1233 1054 691V1080H-30Z" fill="#091939"/>
+  </g>
+</svg>

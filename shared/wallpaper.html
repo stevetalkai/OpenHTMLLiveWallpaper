@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lunar Tide</title>
+<style>
+* {margin:0}
+html,body,canvas {width:100%;height:100%;display:block;overflow:hidden;background:#08152d;touch-action:none}
+</style>
+<canvas aria-label="Moonlight on the water"></canvas>
+<script>
+'use strict';
+// Lunar Tide · an original, self-contained wallpaper. No external assets.
+const canvas = document.querySelector('canvas'), ctx = canvas.getContext('2d');
+const still = document.createElement('canvas'), paint = still.getContext('2d');
+const tau = 2*Math.PI, {sin, cos, pow} = Math;
+let width, height, horizon, moon, radius, seed;
+function random() {
+  seed = (1664525*seed + 1013904223) >>> 0;
+  return seed/4294967296;
+}
+const stars = [], lights = [], reflections = [], touches = [];
+function fillGradient(top,bottom,colors) {
+  const gradient = paint.createLinearGradient(0,top,0,bottom);
+  colors.forEach(([at,color])=>gradient.addColorStop(at,color));
+  paint.fillStyle=gradient; paint.fillRect(0,top,width,bottom-top);
+}
+function glow(g,x,y,size,color) {
+  const light=g.createRadialGradient(x,y,0,x,y,size);
+  light.addColorStop(0,color);light.addColorStop(1,'rgba(255,140,121,0)');
+  g.fillStyle=light;g.fillRect(x-size,y-size,size*2,size*2);
+}
+function ridge(level,tint,phase,scale) {
+  let shift=0;
+  paint.fillStyle=tint;
+  paint.beginPath();paint.moveTo(0,horizon);
+  for(let x=0;x<=width+3;x+=2) {
+    const u=x/width;
+    shift=(shift+random()-.5)*.95;
+    const v=u*width/height;
+    const hills=.49 + .22*sin(10*v+phase)+.14*sin(21*v+phase*.6)+.06*cos(55*v+phase)+.015*cos(v*161);
+    const valley = Math.min(1,Math.abs(u-moon/width)*3.3);
+    const y=horizon-height*(level+scale*hills*(.15+valley*.85))+shift;
+    paint.lineTo(x,y);
+  }
+  paint.lineTo(width,horizon);paint.closePath();paint.fill();
+}
+function landscape() {
+  if (!innerWidth || !innerHeight) return;
+  const dpr=Math.min(devicePixelRatio||1,1.65,Math.sqrt(2600000/(innerWidth*innerHeight)));
+  width=canvas.width=still.width=Math.max(1,Math.round(innerWidth*dpr));
+  height=canvas.height=still.height=Math.max(1,Math.round(innerHeight*dpr));
+  horizon=Math.floor(height*.628);moon=width*(width<height?.56:.61);
+  radius=Math.min(height*.087,width*.122);
+  seed=3179; stars.length=lights.length=reflections.length=touches.length=0;
+  fillGradient(0,horizon,[[0,'#040f2d'],[.28,'#162f62'],[.58,'#556cac'],[.8,'#d391a5'],[.94,'#ffba95'],[1,'#ffc798']]);
+  const cy=horizon-height*.217;
+  glow(paint,moon,cy,radius*4.6,'rgba(255,169,132,.60)');
+  for(let i=0;i<290;i++) {
+    const x=width*random(), y=horizon*random()*.74;
+    if(Math.hypot(x-moon,y-cy)<radius*1.2) continue;
+    stars.push([x,y,.45+random()*dpr,random()*tau]);
+  }
+  glow(paint,moon,cy,1.62*radius,'#ffe3ac');
+  const orb=paint.createLinearGradient(0,cy-radius,0,cy+radius);
+  orb.addColorStop(0,'#fffbdd');orb.addColorStop(1,'#ffd099');
+  paint.fillStyle=orb;paint.beginPath();paint.arc(moon,cy,radius,0,tau);paint.fill();
+  for(let i=0;i<42;i++){
+    const x=random()*width,y=cy+(random()-.15)*height*.16;
+    paint.fillStyle='rgba(255,203,178,.12)';paint.beginPath();
+    paint.ellipse(x,y,random()*width*.14,random()*height*.0026,-.008,0,tau);paint.fill();
+  }
+  ridge(.058,'#9e758d',.7,.255);ridge(.032,'#664f77',2.25,.213);
+  ridge(.014,'#364472',4.1,.179);ridge(0,'#132952',6.85,.11);
+  for(let i=0;i<62;i++){
+    const x=width*(random()<.5?.1+.24*random():.74+.18*random());
+    const y=horizon-random()*height*.009-1;
+    lights.push([x,y,random()*tau]);
+    glow(paint,x,y,5*dpr,'#f58b6477');
+  }
+  fillGradient(horizon,height,[[0,'#cb8694'],[.09,'#715e89'],[.34,'#334978'],[.75,'#142b53'],[1,'#07182d']]);
+  paint.save();
+  paint.translate(0,horizon*2);paint.scale(1,-1);paint.globalAlpha=.38;
+  paint.drawImage(still,0,horizon-height*.09,width,height*.09,0,horizon-height*.072,width,height*.072);
+  paint.restore();
+  for(let i=0;i<1500;i++) {
+    const z=pow(random(),1.55);
+    const band=i<570;
+    const x=band?moon+(random()+random()+random()-1.5)*radius*(1+z*1.8):random()*width;
+    reflections.push([x,z,random()*tau,(.03+.37*z)*radius*(.24+random()),band]);
+  }
+  draw();
+}
+let time=0, fps=30, last, paused=false, interactive=true, raf=0;
+function draw() {
+  if(!width)return;
+  ctx.drawImage(still,0,0);
+  ctx.fillStyle='#ffe8ca';
+  for(const [x,y,r,phase] of stars){
+    ctx.globalAlpha=(.56+.32*sin(phase+time*1.2))*(1-y/horizon);ctx.fillRect(x,y,r,r);
+  }
+  for(const [x,y,p] of lights){
+    ctx.globalAlpha=.68+.3*sin(time*1.6+p);ctx.fillRect(x,y,2,1.5);
+  }
+  ctx.globalAlpha=1;
+  ctx.save();ctx.beginPath();ctx.rect(0,horizon,width,height-horizon);ctx.clip();
+  const tint=ctx.createLinearGradient(moon-radius*1.6,0,moon+radius*1.6,0);
+  tint.addColorStop(0,'#ffd29500');tint.addColorStop(.5,'#ffb18156');tint.addColorStop(1,'#ffd29500');
+  ctx.fillStyle=tint;
+  for(let i=0;i<100;i++) {
+    ctx.globalAlpha=pow(1-i/100,2);
+    ctx.fillRect(moon-radius*1.6,horizon+i*(height-horizon)/100,radius*3.2,(height-horizon)/100+1);
+  }
+  for(const [x,z,p,w,gold] of reflections) {
+    const t=time*(.7+.36*sin(p)) + p + z*46;
+    const shimmer=.5+.5*sin(t*2+sin(x*.022+t));
+    const ax=x+w*.38*sin(t), ay=horizon+z*(height-horizon)+sin(t)*z*height*.004;
+    ctx.fillStyle=gold?'#ffddaa':(p<3?'#abbad4':'#081934');
+    const strength=gold?Math.exp(-Math.abs(ax-moon)/(radius*(.48+z)))*(.95-.9*z):.27;
+    ctx.globalAlpha=(.06+.93*shimmer*shimmer)*strength;
+    ctx.fillRect(ax-w*.5,ay,w,Math.max(.75,(.4+z*2)*height/750));
+  }
+  ctx.restore();
+  for(let i=touches.length-1;i>=0;i--){
+    const [x,y,start]=touches[i],age=(time-start)/2;
+    if(age>1){touches.splice(i,1);continue}
+    ctx.strokeStyle='#ffefcd';ctx.lineWidth=1.35;
+    for(let j=0;j<3;j++){
+      const r=(age-j*.09)*radius*2.5;
+      if(r<=0)continue;
+      ctx.globalAlpha=.75*(1-age);ctx.beginPath();
+      ctx.ellipse(x,y,r,y>=horizon?r*.25:r,0,0,tau);ctx.stroke();
+    }
+  }
+  ctx.globalAlpha=1;
+}
+function step(ms) {
+  if(paused||document.hidden){raf=0;return}
+  if(last===undefined||ms-last>=1000/fps-1){
+    if(last!==undefined)time+=Math.min(.12,(ms-last)/1000);
+    last=ms;draw();
+  }
+  raf=requestAnimationFrame(step);
+}
+function resume(){
+  if(raf)cancelAnimationFrame(raf);
+  raf=0;last=undefined;
+  if(!paused&&!document.hidden)raf=requestAnimationFrame(step);
+}
+window.wallpaperEffect={
+  setPaused(v){if(paused!==!!v){paused=!!v;resume()}},
+  setFrameRate(v){fps=Math.min(60,Math.max(1,Number(v)||30))},
+  setInteractionEnabled(v){interactive=!!v},
+  setOptions(){}
+};
+canvas.addEventListener('pointerdown',e=>{
+  if(!interactive)return;
+  if(touches.length>=8)touches.shift();
+  touches.push([width*e.clientX/innerWidth,height*e.clientY/innerHeight,time]);
+});
+addEventListener('resize',landscape);
+document.addEventListener('visibilitychange',resume);
+landscape(); resume();
+</script>
+</html>

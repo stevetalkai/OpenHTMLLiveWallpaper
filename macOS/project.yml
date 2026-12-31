@@ -1,0 +1,53 @@
+name: OpenHTMLLiveWallpaper
+options:
+  deploymentTarget:
+    macOS: "13.0"
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+    ENABLE_HARDENED_RUNTIME: YES
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: 1
+targets:
+  OpenHTMLLiveWallpaper:
+    type: application
+    platform: macOS
+    sources:
+      - Sources
+      - Resources
+      - path: AppIcon.icns
+        buildPhase: resources
+      - path: ../shared
+        buildPhase: resources
+    settings:
+      base:
+        INFOPLIST_FILE: Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.stevetalkai.livewallpaper
+        CODE_SIGN_ENTITLEMENTS: App.entitlements
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_USER_SELECTED_FILES: readonly
+        SWIFT_EMIT_LOC_STRINGS: NO
+        COMBINE_HIDPI_IMAGES: YES
+  PlayerTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Tests]
+    dependencies:
+      - target: OpenHTMLLiveWallpaper
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.stevetalkai.livewallpaper.tests
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  OpenHTMLLiveWallpaper:
+    build:
+      targets:
+        OpenHTMLLiveWallpaper: all
+    test:
+      targets: [PlayerTests]
