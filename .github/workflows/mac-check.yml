@@ -1,0 +1,60 @@
+name: Manual macOS release check
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: 'Release tag to download and launch on a fresh Mac'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15-intel, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Download both packages and check their SHA-256 hashes
+        env:
+          TAG: ${{ inputs.release }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 2
+          gh release download "$TAG" --pattern 'OpenHTMLLiveWallpaper-macOS.*' --pattern SHA256SUMS.txt --dir dist
+          cd dist
+          for filename in OpenHTMLLiveWallpaper-macOS.{zip,dmg}; do
+            grep -Fx "$(shasum -a 256 "$filename")" SHA256SUMS.txt
+          done
+      - name: Verify the signed disk image, app signatures and notarization tickets
+        shell: bash
+        run: |
+          cd dist
+          codesign --verify --verbose OpenHTMLLiveWallpaper-macOS.dmg
+          hdiutil verify OpenHTMLLiveWallpaper-macOS.dmg
+          mkdir mounted
+          hdiutil attach -readonly -nobrowse -mountpoint "$PWD/mounted" OpenHTMLLiveWallpaper-macOS.dmg
+          trap 'hdiutil detach "$PWD/mounted"' EXIT
+          ditto -xk OpenHTMLLiveWallpaper-macOS.zip extracted
+          ditto "mounted/Open HTML Live Wallpaper.app" "installed/Open HTML Live Wallpaper.app"
+          for dir in extracted installed; do
+            app="$dir/Open HTML Live Wallpaper.app"
+            codesign --verify --deep --strict --verbose "$app"
+            xcrun stapler validate "$app"
+            lipo "$app/Contents/MacOS/OpenHTMLLiveWallpaper" -verify_arch x86_64 arm64
+          done
+          diff -qr "extracted/Open HTML Live Wallpaper.app" "installed/Open HTML Live Wallpaper.app"
+      - name: Launch the ZIP app, quit it and relaunch from the DMG copy
+        shell: bash
+        run: |
+          uname -m
+          sw_vers
+          swiftc tools/mac-launch-check.swift -o dist/check
+          dist/check "dist/extracted/Open HTML Live Wallpaper.app"
+          dist/check "dist/installed/Open HTML Live Wallpaper.app"

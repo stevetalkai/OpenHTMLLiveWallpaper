@@ -43,6 +43,8 @@ tools/mac-package.sh
 
 The final step packages the exported, stapled application in a disk image and a ZIP. The disk image is signed separately when a signing identity is supplied. The notarization ticket belongs to the app.
 
+To check a published version, start **Manual macOS release check** in GitHub Actions and enter its tag (for example, `v1.0.0`). This opt-in test downloads the ZIP and DMG on fresh Intel and Apple silicon runners, verifies both copies, opens each app in an ordinary window and closes it. The playback tests above cover file import and rendering.
+
 ## Windows
 
 Use the .NET 10 SDK, PowerShell and Windows 11 with Microsoft Edge WebView2 Runtime. The build downloads the WebView2 SDK from NuGet. Publishing produces a single executable per architecture. This does not include a commercial signing certificate.
