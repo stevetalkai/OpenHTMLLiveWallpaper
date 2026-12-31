@@ -6,6 +6,8 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
+import tempfile
 import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[1]
@@ -41,11 +43,32 @@ assert 'sandbox="allow-scripts"' in page and "connect-src 'none'" in page
 assert 0 < len(demo) <= 16*1024*1024
 assert not re.search(r'<(?:img|script|link)\s+[^>]*(?:src|href)=',demo.decode(),re.I)
 document = page.replace('__WALLPAPER_BASE64__',base64.b64encode(demo).decode())
-for html in (document,demo.decode()):
+
+# Exercise the same local photo workflow described in the creator guide.
+with tempfile.TemporaryDirectory() as directory:
+    target = Path(directory) / 'wallpaper.html'
+    photo = root / 'docs/lunar-tide.png'
+    args = [sys.executable, root / 'tools/embed-image.py',
+            root / 'examples/fireflies.template.html', photo]
+    subprocess.run(args, cwd=directory, check=True)
+    artwork = target.read_text(encoding='utf-8')
+    image = re.search(r'src="data:image/png;base64,([^"]+)"', artwork)
+    assert image and base64.b64decode(image.group(1), validate=True) == photo.read_bytes()
+    assert '__WALLPAPER_IMAGE__' not in artwork and target.stat().st_size <= 16 * 1024 * 1024
+    assert subprocess.run(args, cwd=directory, capture_output=True).returncode != 0
+    assert target.read_text(encoding='utf-8') == artwork
+    for invalid in ('<img src="external.png">', '<img src="__WALLPAPER_IMAGE__">' * 2):
+        template = Path(directory) / 'invalid.html'
+        template.write_text(invalid, encoding='utf-8')
+        attempt = args[:2] + [template, photo, '-o', 'invalid-output.html']
+        assert subprocess.run(attempt, cwd=directory, capture_output=True).returncode != 0
+        assert not (Path(directory) / 'invalid-output.html').exists()
+
+for html in (document,demo.decode(),artwork):
     scripts = re.findall(r'<script>(.*?)</script>',html,re.S)
     assert scripts
     for js in scripts:
         subprocess.run(['node','--check'],input=js,text=True,check=True)
 for lang in ('zh','en'):
     assert 'wallpaper.html' in (shared / ('prompt-'+lang+'.txt')).read_text()
-print('Localization keys, format arguments, Gradle wrapper, HTML and JS checks passed.')
+print('Localization keys, format arguments, Gradle wrapper, photo embedding, HTML and JS checks passed.')

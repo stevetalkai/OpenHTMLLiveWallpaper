@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fireflies</title>
+<style>
+  body { margin:0; background:#061528; overflow:hidden }
+  img,canvas { position:fixed; inset:0; width:100%; height:100%; object-fit:cover }
+  canvas { pointer-events:none }
+</style>
+<!-- Run tools/embed-image.py to replace this placeholder before import. -->
+<img src="__WALLPAPER_IMAGE__" alt="">
+<canvas></canvas>
+<script>
+(() => {
+  const canvas = document.querySelector("canvas");
+  const pen = canvas.getContext("2d");
+  const TAU = Math.PI * 2;
+  let width, height, unit, time = 0, last, pending = 0, paused = false, fps = 30;
+
+  // Each insect has an independent flight path, depth and flash interval.
+  const lights = Array.from({length: 46}, () => ({
+    x: Math.random(), y: 0.60 + Math.random() * 0.39,
+    depth: 0.35 + Math.random() ** 2, phase: TAU * Math.random(),
+    speed: 0.5 + Math.random() * 0.8, flash: 1.1 + Math.random() * 1.5
+  }));
+  const glow = document.createElement("canvas");
+  glow.width = glow.height = 96;
+  const brush = glow.getContext("2d");
+  const gradient = brush.createRadialGradient(48,48,0,48,48,48);
+  for (const [at,color] of [[0,"#fffef5"],[0.075,"#ffffcb"],[0.13,"#fff36ca8"],
+      [0.28,"#ffda3f58"],[0.6,"#ffb3241c"],[1,"#ff940000"]]) gradient.addColorStop(at,color);
+  brush.fillStyle = gradient;
+  brush.fillRect(0,0,96,96);
+
+  function resize() {
+    const scale = Math.min(2,window.devicePixelRatio || 1);
+    width = canvas.width = Math.max(1,Math.round(innerWidth * scale));
+    height = canvas.height = Math.max(1,Math.round(innerHeight * scale));
+    unit = Math.min(width,height);
+    pen.globalCompositeOperation = "lighter";
+  }
+  function draw(now) {
+    pending = 0;
+    if (paused || document.hidden) return;
+    pending = requestAnimationFrame(draw);
+    if (last !== undefined && now - last < 1000 / fps - 1) return;
+    if (last !== undefined) time += Math.min(0.08,(now - last) / 1000);
+    last = now;
+    pen.clearRect(0,0,width,height);
+    for (const p of lights) {
+      const drift = time * p.speed + p.phase;
+      const intensity = (0.5 + 0.5 * Math.sin(time * p.flash + p.phase)) ** 3;
+      const x = width * p.x + unit * p.depth * (0.052 * Math.sin(drift) + 0.012 * Math.sin(drift * 2.3));
+      const y = height * p.y + unit * p.depth * (0.035 * Math.cos(drift * 1.4) + 0.009 * Math.sin(drift * 3.2));
+      const r = unit * (0.012 + 0.018 * p.depth);
+      pen.globalAlpha = Math.min(1,(0.42 + 0.43 * p.depth) * (0.07 + 0.93 * intensity));
+      pen.drawImage(glow,x-r,y-r,r*2,r*2);
+    }
+  }
+  function update() {
+    if (pending) cancelAnimationFrame(pending);
+    last = undefined;
+    pending = paused || document.hidden ? 0 : requestAnimationFrame(draw);
+  }
+  window.wallpaperEffect = {
+    setPaused(value) { paused = Boolean(value); update(); },
+    setFrameRate(value) { fps = Math.min(30,Math.max(1,Number(value) || 30)); }
+  };
+  window.addEventListener("resize",resize);
+  document.addEventListener("visibilitychange",update);
+  resize();
+  update();
+})();
+</script>
+</html>

@@ -9,6 +9,38 @@
 - 动画可以使用 Canvas、CSS 或 WebGL。保持主要景物不变，只在水面、灯光、云雾等局部区域绘制动画。手机屏幕较窄时，裁切要以主体为中心，避免直接拉伸。
 - 用 `requestAnimationFrame` 安排绘制。一次只申请下一帧，按时间更新动作。页面恢复后限制第一帧的时间差，避免动作突然跳动。
 
+## 用自己的照片试做萤火虫壁纸
+
+把照片交给能读取本项目、运行 Python 3 的助手，复制以下请求，把 `lake.jpg` 换成照片的文件名。这个[示例模板](../examples/fireflies.template.html)会保持原图静止，在下半幅画面叠加缓慢飞动、明暗变化的萤火虫。
+
+> 请在 OpenHTMLLiveWallpaper 项目根目录运行下面的命令。把生成的 wallpaper.html 发给我，我会在应用里点「选择 HTML」导入它。
+
+```sh
+python3 tools/embed-image.py examples/fireflies.template.html lake.jpg
+```
+
+也可以先用仓库里的 `docs/lunar-tide.png` 代替 `lake.jpg`。只有输出文件 `wallpaper.html` 能直接导入，模板本身不含照片。
+
+## AI 生成的网页缺图怎么办
+
+如果网页引用了 `lake.jpg` 之类的文件，或者图片数据只有省略号，请把下面这段话发给能运行 Python 的 AI 助手。已经可以独立播放的文件不需要这一步。
+
+> 请读取我提供的图片文件，把网页里用于显示原图的地址改成 `__WALLPAPER_IMAGE__`，只写一次。动画需要反复使用原图时，请复用同一个图片对象。把网页保存为 `scene.html`，在 OpenHTMLLiveWallpaper 项目根目录运行下面的命令，将 `lake.jpg` 换成我的实际文件名。检查生成的 `wallpaper.html`，单独放入空文件夹，断网打开并确认横屏和竖屏都能播放。只交付最终文件。
+
+```sh
+python3 tools/embed-image.py scene.html lake.jpg
+```
+
+[嵌入图片的脚本](../tools/embed-image.py)只使用 Python 3 自带的功能。图片可以是 JPEG、PNG 或 WebP，例如在模板中写 `<img id="photo" src="__WALLPAPER_IMAGE__" alt="">`。脚本遇到同名输出会停止，可在命令后加 `-o lake.html` 换名字。图片嵌入后通常会增大约三分之一，最终网页超过 16 MiB 时请先压缩图片。原图中的拍摄位置等信息会保留，公开作品前请自行清除不想分享的信息。
+
+### Try the fireflies template with your own photo
+
+Ask your coding assistant to run `python3 tools/embed-image.py examples/fireflies.template.html lake.jpg` from the project root with your own photo or the included `docs/lunar-tide.png`. Import the resulting `wallpaper.html` in the app. The [template](../examples/fireflies.template.html) keeps the photo still and adds flickering fireflies to the lower part of the scene.
+
+### Embed a missing image
+
+If a coding agent leaves a reference to a separate photo, ask it to put `__WALLPAPER_IMAGE__` in the source URL of a single image, reuse that image for the animation and run the command above with the real photo. The [Python 3 helper](../tools/embed-image.py) inserts the exact JPEG, PNG or WebP bytes, including metadata. Remove private location data first. It works offline, never executes the HTML, refuses to overwrite files and enforces the 16 MiB output limit. Pass `-o lake.html` to choose a different output. Test the final file by itself, offline, in portrait and landscape.
+
 ## Optional playback controls
 
 The player embeds one UTF-8 HTML document in a sandboxed iframe without same-origin access. Use inline JavaScript and CSS. Embed images and fonts as data URLs. Avoid storage, network, workers, scripted navigation, nested frames, audio and dynamic code evaluation. Only use trusted artwork.

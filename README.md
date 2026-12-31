@@ -13,7 +13,7 @@ Turn one local `wallpaper.html` into a live wallpaper on macOS, Windows or Andro
 
 | System | Package | Installation |
 | --- | --- | --- |
-| macOS 13+ · Apple silicon and Intel | [DMG](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/OpenHTMLLiveWallpaper-macOS.dmg) · [ZIP](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/OpenHTMLLiveWallpaper-macOS.zip) | Drag the app to Applications. The app inside both packages is signed and notarized by Apple. |
+| macOS 13+ · Apple silicon and Intel | [ZIP](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/OpenHTMLLiveWallpaper-macOS.zip) · [DMG](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/OpenHTMLLiveWallpaper-macOS.dmg) | Extract the ZIP or open the disk image and drag the app to Applications. The app in both packages is signed and notarized. The disk image itself is signed only. |
 | Windows 11 · Intel and AMD | [x64 EXE](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/OpenHTMLLiveWallpaper-win-x64.exe) | Save and run the portable executable. |
 | Windows 11 · ARM PCs | [ARM64 EXE](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/OpenHTMLLiveWallpaper-win-arm64.exe) | Use this build for ARM-based Windows PCs. |
 | Android 8+ · devices with live wallpaper support | [APK](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/OpenHTMLLiveWallpaper-android.apk) | Install the signed APK, then confirm the wallpaper in Android’s preview. |
@@ -33,6 +33,8 @@ The app keeps a private copy of the last applied import. You can move the origin
 ## Make your own with AI
 
 Choose **Copy AI prompt** and give the prompt plus your own image to a coding assistant that can return files. Ask for subtle, local motion, such as reflections moving inside a lake while the shoreline stays still. Your image goes only to the tool you choose. [English prompt](shared/prompt-en.txt) · [中文提示词](shared/prompt-zh.txt)
+
+Try your own photo with the [fireflies template and embedding guide](docs/Creating.md).
 
 - Use one UTF-8 `.html` or `.htm` file up to 16 MiB. Embed images as data URLs. Inline the styles and scripts.
 - Test in an empty folder with networking off. Links to neighboring files or remote resources do not work in the player.
