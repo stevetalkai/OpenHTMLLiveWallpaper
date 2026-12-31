@@ -1,28 +1,60 @@
 name: Manual Windows playback check
 on:
   workflow_dispatch:
+    inputs:
+      release:
+        description: 'Optional release tag to test the actual downloads instead of rebuilding'
+        required: false
+        type: string
 permissions:
   contents: read
 jobs:
   windows:
-    runs-on: windows-2025
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2025
+            target: win-x64
+          - os: windows-11-arm
+            target: win-arm64
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 12
+    env:
+      TARGET: ${{ matrix.target }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        if: inputs.release == ''
         with:
           dotnet-version: '10.0.x'
-      - name: Publish a portable x64 app
-        run: ./tools/windows-publish.ps1
+      - name: Publish a portable app
+        if: inputs.release == ''
+        shell: pwsh
+        run: ./tools/windows-publish.ps1 -Platform $env:TARGET
+      - name: Download and verify the release
+        if: inputs.release != ''
+        env:
+          TAG: ${{ inputs.release }}
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          if ($env:TAG -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Invalid release tag' }
+          $file = "OpenHTMLLiveWallpaper-$env:TARGET.exe"
+          gh release download $env:TAG --pattern $file --pattern SHA256SUMS.txt --dir dist
+          if ($LASTEXITCODE -ne 0) { throw 'Download failed' }
+          $hash = (Get-FileHash "dist/$file" -Algorithm SHA256).Hash
+          if ((Get-Content dist/SHA256SUMS.txt) -notcontains "$hash  $file") { throw 'SHA-256 mismatch' }
       - name: Import and render the offline sample in WebView2
-        run: ./tools/windows-check.ps1
+        shell: pwsh
+        run: ./tools/windows-check.ps1 -File "./dist/OpenHTMLLiveWallpaper-$env:TARGET.exe"
       - name: Check desktop attachment if Windows Explorer is running
         shell: pwsh
         run: |
           if (Get-Process -Name explorer -ErrorAction SilentlyContinue) {
-            ./tools/windows-check.ps1 -CheckDesktop
+            ./tools/windows-check.ps1 -File "./dist/OpenHTMLLiveWallpaper-$env:TARGET.exe" -CheckDesktop
           } else {
             Write-Host 'This worker has no interactive Explorer desktop. Desktop check skipped.'
           }
