@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">HTML 动态壁纸</string>
+    <string name="app_name">HTML 动态壁纸引擎</string>
     <string name="tagline">选择本地网页，预览后设为动态壁纸。</string>
     <string name="choose">导入壁纸…</string>
     <string name="choose_hint">选择 HTML、文件夹或 ZIP。多文件壁纸需包含 wallpaper.html 或 index.html。</string>
@@ -22,7 +22,7 @@
     <string name="error_save">无法保存壁纸。请检查设备剩余空间。</string>
     <string name="ok">知道了</string>
     <string name="show">显示窗口</string>
-    <string name="quit">退出 HTML 动态壁纸</string>
+    <string name="quit">退出 HTML 动态壁纸引擎</string>
     <string name="preview_loading">正在加载预览…</string>
     <string name="preview_failed">无法预览</string>
     <string name="wallpaper_saved">壁纸已更新</string>

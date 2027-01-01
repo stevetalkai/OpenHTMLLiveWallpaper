@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">HTML Live Wallpaper</string>
+    <string name="app_name">HTML Live Wallpaper Engine</string>
     <string name="tagline">Choose a local webpage. Make it your wallpaper.</string>
     <string name="choose">Import…</string>
     <string name="choose_hint">Choose HTML, a folder or a ZIP. Include wallpaper.html or index.html for multi-file wallpapers.</string>
@@ -22,7 +22,7 @@
     <string name="error_save">Could not save the wallpaper. Check free disk space.</string>
     <string name="ok">OK</string>
     <string name="show">Show window</string>
-    <string name="quit">Quit Open HTML Live Wallpaper</string>
+    <string name="quit">Quit HTML Live Wallpaper Engine</string>
     <string name="preview_loading">Loading preview…</string>
     <string name="preview_failed">Preview unavailable</string>
     <string name="wallpaper_saved">Wallpaper updated</string>

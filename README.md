@@ -1,4 +1,4 @@
-# Open HTML Live Wallpaper
+# HTML Live Wallpaper Engine
 
 [简体中文](README.zh-CN.md) · [Downloads](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest) · [24-second demo](README.md#watch-the-24-second-walkthrough) · [Build from source](docs/Build.md)
 

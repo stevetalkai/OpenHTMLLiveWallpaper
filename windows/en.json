@@ -1,5 +1,5 @@
 {
-  "title": "Open HTML Live Wallpaper",
+  "title": "HTML Live Wallpaper Engine",
   "tagline": "Choose a local webpage. Make it your wallpaper.",
   "choose": "Import…",
   "choose.hint": "Choose HTML, a folder or a ZIP. Include wallpaper.html or index.html for multi-file wallpapers.",
@@ -22,7 +22,7 @@
   "error.save": "Could not save the wallpaper. Check free disk space.",
   "ok": "OK",
   "show": "Show window",
-  "quit": "Quit Open HTML Live Wallpaper",
+  "quit": "Quit HTML Live Wallpaper Engine",
   "preview.loading": "Loading preview…",
   "preview.failed": "Preview unavailable",
   "error.webview": "Microsoft Edge WebView2 Runtime is required. Install it from Microsoft and reopen this app.",

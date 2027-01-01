@@ -8,14 +8,14 @@ xcrun stapler validate "$app"
 mkdir -p dist
 stage=$(mktemp -d "$PWD/build/install.XXXXXXXX")
 trap 'rm -rf -- "$stage"' EXIT
-ditto "$app" "$stage/Open HTML Live Wallpaper.app"
+ditto "$app" "$stage/HTML Live Wallpaper Engine.app"
 ln -s /Applications "$stage/Applications"
 cp LICENSE "$stage/LICENSE.txt"
 image=dist/OpenHTMLLiveWallpaper-macOS.dmg
-hdiutil create -volname 'Open HTML Live Wallpaper' -srcfolder "$stage" -fs HFS+ -format UDZO -ov "$image"
+hdiutil create -volname 'HTML Live Wallpaper Engine' -srcfolder "$stage" -fs HFS+ -format UDZO -ov "$image"
 if [[ -n "${SIGN_IDENTITY:-}" ]]; then
   codesign --sign "$SIGN_IDENTITY" --timestamp "$image"
   codesign --verify --verbose "$image"
 fi
 hdiutil verify "$image"
-ditto -c -k --keepParent --sequesterRsrc "$stage/Open HTML Live Wallpaper.app" dist/OpenHTMLLiveWallpaper-macOS.zip
+ditto -c -k --keepParent --sequesterRsrc "$stage/HTML Live Wallpaper Engine.app" dist/OpenHTMLLiveWallpaper-macOS.zip

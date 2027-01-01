@@ -42,19 +42,19 @@ jobs:
           hdiutil attach -readonly -nobrowse -mountpoint "$PWD/mounted" OpenHTMLLiveWallpaper-macOS.dmg
           trap 'hdiutil detach "$PWD/mounted"' EXIT
           ditto -xk OpenHTMLLiveWallpaper-macOS.zip extracted
-          ditto "mounted/Open HTML Live Wallpaper.app" "installed/Open HTML Live Wallpaper.app"
+          ditto "mounted/HTML Live Wallpaper Engine.app" "installed/HTML Live Wallpaper Engine.app"
           for dir in extracted installed; do
-            app="$dir/Open HTML Live Wallpaper.app"
+            app="$dir/HTML Live Wallpaper Engine.app"
             codesign --verify --deep --strict --verbose "$app"
             xcrun stapler validate "$app"
             lipo "$app/Contents/MacOS/OpenHTMLLiveWallpaper" -verify_arch x86_64 arm64
           done
-          diff -qr "extracted/Open HTML Live Wallpaper.app" "installed/Open HTML Live Wallpaper.app"
+          diff -qr "extracted/HTML Live Wallpaper Engine.app" "installed/HTML Live Wallpaper Engine.app"
       - name: Launch the ZIP app, quit it and relaunch from the DMG copy
         shell: bash
         run: |
           uname -m
           sw_vers
           swiftc tools/mac-launch-check.swift -o dist/check
-          dist/check "dist/extracted/Open HTML Live Wallpaper.app"
-          dist/check "dist/installed/Open HTML Live Wallpaper.app"
+          dist/check "dist/extracted/HTML Live Wallpaper Engine.app"
+          dist/check "dist/installed/HTML Live Wallpaper Engine.app"

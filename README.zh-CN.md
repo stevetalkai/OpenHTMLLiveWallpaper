@@ -1,4 +1,4 @@
-# HTML 动态壁纸
+# HTML 动态壁纸引擎
 
 [English](README.md) · [下载最新版](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest) · [24 秒演示](README.zh-CN.md#24-秒操作演示) · [编译和测试](docs/Build.md)
 

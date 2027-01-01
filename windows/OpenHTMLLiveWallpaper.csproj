@@ -7,8 +7,8 @@
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ApplicationIcon>App.ico</ApplicationIcon>
-    <Version>1.1.0</Version>
-    <Product>Open HTML Live Wallpaper</Product>
+    <Version>1.1.1</Version>
+    <Product>HTML Live Wallpaper Engine</Product>
     <Company>stevetalkai</Company>
     <RootNamespace>LiveWallpaper</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>

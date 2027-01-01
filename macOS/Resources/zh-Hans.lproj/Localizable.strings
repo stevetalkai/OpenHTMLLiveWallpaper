@@ -1,4 +1,4 @@
-"app.title" = "HTML 动态壁纸";
+"app.title" = "HTML 动态壁纸引擎";
 "app.tagline" = "选择本地网页，预览后设为动态壁纸。";
 "app.choose" = "导入壁纸…";
 "app.choose.hint" = "选择 HTML、文件夹或 ZIP。多文件壁纸需包含 wallpaper.html 或 index.html。";
@@ -21,6 +21,6 @@
 "app.error.save" = "无法保存壁纸。请检查设备剩余空间。";
 "app.ok" = "知道了";
 "app.show" = "显示窗口";
-"app.quit" = "退出 HTML 动态壁纸";
+"app.quit" = "退出 HTML 动态壁纸引擎";
 "app.preview.loading" = "正在加载预览…";
 "app.preview.failed" = "无法预览";

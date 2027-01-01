@@ -1,5 +1,5 @@
 {
-  "title": "HTML 动态壁纸",
+  "title": "HTML 动态壁纸引擎",
   "tagline": "选择本地网页，预览后设为动态壁纸。",
   "choose": "导入壁纸…",
   "choose.hint": "选择 HTML、文件夹或 ZIP。多文件壁纸需包含 wallpaper.html 或 index.html。",
@@ -22,7 +22,7 @@
   "error.save": "无法保存壁纸。请检查设备剩余空间。",
   "ok": "知道了",
   "show": "显示窗口",
-  "quit": "退出 HTML 动态壁纸",
+  "quit": "退出 HTML 动态壁纸引擎",
   "preview.loading": "正在加载预览…",
   "preview.failed": "无法预览",
   "error.webview": "需要 Microsoft Edge WebView2 运行时。请从微软下载安装后重新打开应用。",

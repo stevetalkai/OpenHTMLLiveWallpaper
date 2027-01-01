@@ -51,7 +51,7 @@ class LiveService : WallpaperService() {
         private fun attach(holder: SurfaceHolder, width: Int, height: Int) {
             detach()
             val dm = getSystemService(DisplayManager::class.java)
-            val screen = dm.createVirtualDisplay("HTML Live Wallpaper",width,height,
+            val screen = dm.createVirtualDisplay("HTML Live Wallpaper Engine",width,height,
                 resources.displayMetrics.densityDpi,holder.surface,DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY)
                 ?: return
             display = screen
