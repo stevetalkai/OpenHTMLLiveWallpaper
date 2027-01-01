@@ -3,6 +3,8 @@
 *.sh text eol=lf
 gradlew text eol=lf
 *.png binary
+*.webp binary
+*.jpg binary
 *.icns binary
 *.ico binary
 *.jar binary

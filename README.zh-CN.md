@@ -4,10 +4,23 @@
 
 在应用里选一个 `wallpaper.html` 文件，预览后点「设为壁纸」。同一份作品可以在 Mac、Windows 和安卓上播放。无需注册账号，也不用把作品上传到服务器。
 
-<p align="center">
-  <img src="docs/lunar-tide.png" width="65%" alt="内置示例《月潮》，山间月光映在湖面上">
-  <img src="docs/android.png" width="16.4%" alt="安卓预览和设置壁纸界面">
-</p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="examples/winter-lake/winter-lake.jpg">
+  <img src="docs/winter-lake-zh.webp" width="100%" alt="从一张风景图到动态桌面的五步演示。把图片和提示词发给 AI，预览生成的网页，在应用中选择 wallpaper.html 并设为壁纸，最后看到落雪、炊烟和湖光。">
+</picture>
+
+**试用片中的《冬湖》**　[打开 wallpaper.html 文件页](examples/winter-lake/wallpaper.html)，点右上角的下载图标保存，再在应用里点「选择 HTML」导入。图片已经嵌入网页，只需这一个文件。
+
+<details>
+<summary>查看原图和演示里的 AI 提示词</summary>
+
+把[《冬湖》静态图](examples/winter-lake/winter-lake.jpg)或你自己的图片，连同下面的提示词交给能生成文件的 AI 助手。
+
+> 让雪花飘落，炊烟缓缓升起，湖面灯光随水波闪动。保持山和小屋不动，生成一个能离线播放的 wallpaper.html。请把原图、样式和脚本全部嵌入文件，适配横屏和竖屏，文件不超过 16 MiB。
+
+动画中展示的是对话示例。你可以使用自己喜欢的 AI 助手，应用不会上传图片。演示使用了 Mac 版应用窗口和模拟的桌面，实际的桌面布局取决于设备。
+
+</details>
 
 ## 下载安装
 
@@ -29,6 +42,16 @@ Windows 版已包含 .NET 运行环境，显示网页需要微软的 [WebView2 �
 **电脑上**，关闭控制窗口后壁纸继续运行。在 Mac 菜单栏或 Windows 系统托盘里可重新打开窗口、停止播放或退出。退出应用会恢复原桌面。为了保留桌面图标的正常操作，鼠标互动仅在预览中生效。
 
 **安卓上**，系统会负责播放动态壁纸，关闭预览界面不影响桌面。切换回普通壁纸请使用系统壁纸设置。
+
+<details>
+<summary>查看内置示例《月潮》和安卓版界面</summary>
+
+<p align="center">
+  <img src="docs/lunar-tide.png" width="65%" alt="内置示例《月潮》，山间月光映在湖面上">
+  <img src="docs/android.png" width="16.4%" alt="安卓预览和设置壁纸界面">
+</p>
+
+</details>
 
 应用会复制最后一次应用的自制文件。移动或删除原文件不会影响已保存的副本。再次应用另一份自制文件会替换这个副本，请自行保留原稿。
 

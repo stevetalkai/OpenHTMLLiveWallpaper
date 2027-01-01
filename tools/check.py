@@ -64,7 +64,15 @@ with tempfile.TemporaryDirectory() as directory:
         assert subprocess.run(attempt, cwd=directory, capture_output=True).returncode != 0
         assert not (Path(directory) / 'invalid-output.html').exists()
 
-for html in (document,demo.decode(),artwork):
+# The downloadable walkthrough wallpaper must remain usable without its source folder.
+winter = root / 'examples/winter-lake'
+standalone = (winter / 'wallpaper.html').read_bytes()
+assert 0 < len(standalone) <= 16 * 1024 * 1024
+embedded = re.search(rb'src="data:image/jpeg;base64,([^"]+)"', standalone)
+assert embedded and base64.b64decode(embedded.group(1), validate=True) == (winter / 'winter-lake.jpg').read_bytes()
+assert not re.search(rb'(?:src|href)="(?!data:)', standalone, re.I)
+
+for html in (document,demo.decode(),artwork,standalone.decode('utf-8')):
     scripts = re.findall(r'<script>(.*?)</script>',html,re.S)
     assert scripts
     for js in scripts:
