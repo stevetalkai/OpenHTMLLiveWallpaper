@@ -1,8 +1,8 @@
 <resources>
     <string name="app_name">HTML Live Wallpaper</string>
     <string name="tagline">Choose a local webpage. Make it your wallpaper.</string>
-    <string name="choose">Choose HTML</string>
-    <string name="choose_hint">Choose a self-contained HTML file with all images and scripts embedded.</string>
+    <string name="choose">Import…</string>
+    <string name="choose_hint">Choose HTML, a folder or a ZIP. Include wallpaper.html or index.html for multi-file wallpapers.</string>
     <string name="sample">Lunar Tide</string>
     <string name="sample_button">Try the sample</string>
     <string name="previous">Last import</string>
@@ -13,12 +13,12 @@
     <string name="apply">Set as wallpaper</string>
     <string name="prompt">Copy AI prompt</string>
     <string name="copied">Prompt copied</string>
-    <string name="privacy">Only choose HTML you trust. Scripts run locally. Files must be self-contained and under 16 MiB.</string>
+    <string name="privacy">Import only trusted files or dedicated wallpaper folders. Scripts run locally. Limit 16 MiB total.</string>
     <string name="error_title">Wallpaper unavailable</string>
-    <string name="error_format">Choose a single UTF-8 HTML file (.html or .htm) with the images and scripts embedded.</string>
-    <string name="error_size">This file exceeds 16 MiB. Reduce the embedded image size and try again.</string>
+    <string name="error_format">Check the files and paths. Include a single entry point named wallpaper.html or index.html in UTF-8.</string>
+    <string name="error_size">Use up to 16 MiB of content, 1,024 entries and 24 levels.</string>
     <string name="error_unreadable">Could not read the file. Save it locally and try again.</string>
-    <string name="error_playback">The page could not play offline. Check for script errors or missing images, fonts and external files.</string>
+    <string name="error_playback">Check scripts and relative paths. For separate assets, import the entire folder or ZIP.</string>
     <string name="error_save">Could not save the wallpaper. Check free disk space.</string>
     <string name="ok">OK</string>
     <string name="show">Show window</string>
@@ -28,4 +28,7 @@
     <string name="wallpaper_saved">Wallpaper updated</string>
     <string name="wallpaper_missing">This device did not open the live wallpaper picker.</string>
     <string name="wallpaper_confirm">Confirm in the system wallpaper preview.</string>
+    <string name="file">HTML file</string>
+    <string name="folder">Wallpaper folder</string>
+    <string name="zip">ZIP archive</string>
 </resources>

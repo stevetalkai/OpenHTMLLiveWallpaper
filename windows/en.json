@@ -1,8 +1,8 @@
 {
   "title": "Open HTML Live Wallpaper",
   "tagline": "Choose a local webpage. Make it your wallpaper.",
-  "choose": "Choose HTML…",
-  "choose.hint": "Choose a self-contained HTML file with all images and scripts embedded.",
+  "choose": "Import…",
+  "choose.hint": "Choose HTML, a folder or a ZIP. Include wallpaper.html or index.html for multi-file wallpapers.",
   "sample": "Lunar Tide",
   "sample.button": "Try the sample",
   "previous": "Last import",
@@ -15,10 +15,10 @@
   "copied": "Prompt copied",
   "privacy": "Open only HTML you trust. Files run scripts locally. Closing the window keeps your wallpaper running. Quit to restore the desktop.",
   "error.title": "Wallpaper unavailable",
-  "error.format": "Choose a single UTF-8 HTML file (.html or .htm) with the images and scripts embedded.",
-  "error.size": "This file exceeds 16 MiB. Reduce the embedded image size and try again.",
+  "error.format": "Check the files and paths. Include a single entry point named wallpaper.html or index.html in UTF-8.",
+  "error.size": "Use up to 16 MiB of content, 1,024 entries and 24 levels.",
   "error.unreadable": "Could not read the file. Save it locally and try again.",
-  "error.playback": "The page could not play offline. Check for script errors or missing images, fonts and external files.",
+  "error.playback": "Check scripts and relative paths. For separate assets, import the entire folder or ZIP.",
   "error.save": "Could not save the wallpaper. Check free disk space.",
   "ok": "OK",
   "show": "Show window",
@@ -27,5 +27,8 @@
   "preview.failed": "Preview unavailable",
   "error.webview": "Microsoft Edge WebView2 Runtime is required. Install it from Microsoft and reopen this app.",
   "error.desktop": "Could not attach to the desktop. Make sure Windows Explorer is running, then retry.",
-  "filter": "HTML files (*.html, *.htm)|*.html;*.htm"
+  "filter": "HTML files (*.html, *.htm)|*.html;*.htm",
+  "file": "HTML file",
+  "folder": "Wallpaper folder",
+  "zip": "ZIP archive"
 }

@@ -5,9 +5,7 @@ import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
 import android.util.AtomicFile
-import java.io.ByteArrayOutputStream
 import java.io.File
-import java.io.InputStream
 import java.nio.ByteBuffer
 import java.util.UUID
 
@@ -43,19 +41,26 @@ class Library(private val context: Context) {
         context.assets.open("wallpaper.html").use { it.readBytes() }
     else file(scene.id).readBytes()
 
-    fun readFile(uri: Uri): Scene {
+    fun readFile(uri: Uri, folder: Boolean = false): Scene {
         if (uri.scheme != "content") throw ImportFailure(R.string.error_unreadable)
         val resolver = context.contentResolver
-        val name = resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME),null,null,null)?.use {
+        val selected = if (folder) android.provider.DocumentsContract.buildDocumentUriUsingTree(uri,
+            android.provider.DocumentsContract.getTreeDocumentId(uri)) else uri
+        val name = resolver.query(selected, arrayOf(OpenableColumns.DISPLAY_NAME),null,null,null)?.use {
             if (it.moveToFirst()) it.getString(0) else null
         } ?: "wallpaper.html"
+        if (folder || name.endsWith(".zip",true)) return save(name,FolderImport(context).read(uri,folder))
         if (name.substringAfterLast('.').lowercase() !in setOf("html","htm"))
             throw ImportFailure(R.string.error_format)
-        val data = resolver.openInputStream(uri)?.use { readLimited(it) } ?: throw ImportFailure(R.string.error_unreadable)
+        val data = resolver.openInputStream(uri)?.use { it.readBounded(16*1024*1024) } ?: throw ImportFailure(R.string.error_unreadable)
         val html = runCatching { Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(data)).toString() }
             .getOrNull() ?: throw ImportFailure(R.string.error_format)
         if ('\u0000' in html || '<' !in html || !Regex("<[a-zA-Z!]").containsMatchIn(html) ||
             html.lastIndexOf('>') < html.indexOf('<')) throw ImportFailure(R.string.error_format)
+        return save(name,data)
+    }
+
+    private fun save(name: String, data: ByteArray): Scene {
         val scene = Scene(UUID.randomUUID().toString(),name)
         val target = AtomicFile(file(scene.id))
         val output = target.startWrite()
@@ -67,18 +72,6 @@ class Library(private val context: Context) {
             throw ImportFailure(R.string.error_save)
         }
         return scene
-    }
-
-    private fun readLimited(stream: InputStream): ByteArray {
-        val output = ByteArrayOutputStream()
-        val block = ByteArray(32*1024)
-        while (true) {
-            val n = stream.read(block)
-            if (n < 0) break
-            if (output.size() + n > 16*1024*1024) throw ImportFailure(R.string.error_size)
-            output.write(block,0,n)
-        }
-        return output.toByteArray()
     }
 
     fun stage(scene: Scene) {

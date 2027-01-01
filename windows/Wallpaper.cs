@@ -36,10 +36,12 @@ internal sealed record Wallpaper(string Name, string Html, bool Sample = false)
 
     internal static Wallpaper Read(string path, string? originalName = null)
     {
+        if (originalName == null && WallpaperFolder.Matches(path))
+            return new(Path.GetFileName(Path.TrimEndingDirectorySeparator(path)), Encoding.UTF8.GetString(WallpaperFolder.Read(path)));
         if (Path.GetExtension(path).ToLowerInvariant() is not (".html" or ".htm"))
             throw new InvalidDataException(Assets.Text("error.format"));
         using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
-        if (file.Length > Limit) throw new InvalidDataException(Assets.Text("error.size"));
+        if (file.Length > (originalName == null ? Limit : WallpaperFolder.SavedLimit)) throw new InvalidDataException(Assets.Text("error.size"));
         var bytes = new byte[(int)file.Length];
         file.ReadExactly(bytes);
         string html;

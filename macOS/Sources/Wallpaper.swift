@@ -15,14 +15,20 @@ struct Wallpaper: Equatable, Sendable {
     let id: UUID
 
     static func read(_ url: URL, name: String? = nil, sample: Bool = false) throws -> Wallpaper {
-        guard ["html", "htm"].contains(url.pathExtension.lowercased()) else { throw ImportIssue.format }
         let granted = url.startAccessingSecurityScopedResource()
         defer { if granted { url.stopAccessingSecurityScopedResource() } }
+        if name == nil && (url.hasDirectoryPath || url.pathExtension.lowercased() == "zip" ||
+            (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true) {
+            let packed = try WallpaperFolder.read(url)
+            return Wallpaper(name: url.lastPathComponent, document: packed, isSample: false, id: UUID())
+        }
+        guard ["html", "htm"].contains(url.pathExtension.lowercased()) else { throw ImportIssue.format }
+        let bound = name == nil ? maximumBytes : WallpaperFolder.savedLimit
         guard (try? url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true,
               let stream = try? FileHandle(forReadingFrom: url) else { throw ImportIssue.unreadable }
         defer { try? stream.close() }
-        let data = try stream.read(upToCount: maximumBytes + 1) ?? Data()
-        guard data.count <= maximumBytes else { throw ImportIssue.size }
+        let data = try stream.read(upToCount: bound + 1) ?? Data()
+        guard data.count <= bound else { throw ImportIssue.size }
         guard let html = String(data: data, encoding: .utf8), !html.utf8.contains(0),
               html.range(of: #"<[A-Za-z!][^>]*>"#, options: .regularExpression) != nil else {
             throw ImportIssue.format

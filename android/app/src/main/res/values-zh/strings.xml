@@ -1,8 +1,8 @@
 <resources>
     <string name="app_name">HTML 动态壁纸</string>
     <string name="tagline">选择本地网页，预览后设为动态壁纸。</string>
-    <string name="choose">选择 HTML</string>
-    <string name="choose_hint">请选择图片和脚本都已嵌入的独立 HTML 文件。</string>
+    <string name="choose">导入壁纸…</string>
+    <string name="choose_hint">选择 HTML、文件夹或 ZIP。多文件壁纸需包含 wallpaper.html 或 index.html。</string>
     <string name="sample">月潮</string>
     <string name="sample_button">试用示例</string>
     <string name="previous">上次导入</string>
@@ -13,12 +13,12 @@
     <string name="apply">设为壁纸</string>
     <string name="prompt">复制 AI 提示词</string>
     <string name="copied">已复制提示词</string>
-    <string name="privacy">请只打开可信的网页，脚本会在本机运行。请使用不超过 16 MiB 的单个 HTML 文件。</string>
+    <string name="privacy">只导入可信的壁纸文件或专用文件夹。脚本在本机运行，资源合计不超过 16 MiB。</string>
     <string name="error_title">无法使用这张壁纸</string>
-    <string name="error_format">请选择一个 UTF-8 编码的 HTML 文件（.html 或 .htm），并把图片和脚本嵌入其中。</string>
-    <string name="error_size">文件超过 16 MiB。请减小内嵌图片的体积后重试。</string>
+    <string name="error_format">请检查文件格式、路径和入口页。文件夹或 ZIP 需包含一个明确的 wallpaper.html 或 index.html，使用 UTF-8 编码。</string>
+    <string name="error_size">壁纸资源总计最多 16 MiB，最多 1024 项、24 层目录。</string>
     <string name="error_unreadable">无法读取文件。请先保存到本机再试。</string>
-    <string name="error_playback">网页无法离线播放。请检查脚本是否出错，以及图片、字体和其他文件是否已嵌入。</string>
+    <string name="error_playback">无法离线播放。请检查脚本和相对路径，资源分开存放时请选择整个文件夹或 ZIP。</string>
     <string name="error_save">无法保存壁纸。请检查设备剩余空间。</string>
     <string name="ok">知道了</string>
     <string name="show">显示窗口</string>
@@ -28,4 +28,7 @@
     <string name="wallpaper_saved">壁纸已更新</string>
     <string name="wallpaper_missing">设备未能打开系统动态壁纸选择器。</string>
     <string name="wallpaper_confirm">请在系统预览中确认设置。</string>
+    <string name="file">HTML 文件</string>
+    <string name="folder">壁纸文件夹</string>
+    <string name="zip">ZIP 压缩包</string>
 </resources>

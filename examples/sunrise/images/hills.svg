@@ -1,0 +1,6 @@
+<svg viewBox="0 0 800 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path fill="#773e64" d="M0 44Q70 15 180 80T410 120T680 69L800 10V300H0Z"/>
+  <path fill="#412d55" d="M0 55Q88 79 218 161T490 141T800 89V300H0Z"/>
+  <path fill="#1c203f" d="M0 167Q160 134 380 206T800 127V300H0Z"/>
+  <path fill="#10152e" d="M0 192Q145 194 375 257T800 212V300H0Z"/>
+</svg>

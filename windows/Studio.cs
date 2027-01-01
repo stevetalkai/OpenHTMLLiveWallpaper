@@ -85,7 +85,25 @@ internal sealed partial class Studio : Form
     private void Browse()
     {
         if (busy) return;
-        using var dialog = new OpenFileDialog { Filter=T("filter"), Title=T("choose.hint"), CheckFileExists=true };
+        var menu = new ContextMenuStrip();
+        menu.Items.Add(T("file"), null, (_,_) => Pick(false));
+        menu.Items.Add(T("folder"), null, (_,_) => {
+            using var picker = new FolderBrowserDialog { Description=T("choose.hint"), UseDescriptionForTitle=true, ShowNewFolderButton=false };
+            if (picker.ShowDialog(this) == DialogResult.OK)
+            {
+                string path = picker.SelectedPath;
+                SelectItem(() => Wallpaper.Read(path));
+            }
+        });
+        menu.Items.Add(T("zip"), null, (_,_) => Pick(true));
+        menu.Closed += (_,_) => BeginInvoke(() => menu.Dispose());
+        menu.Show(browse,0,browse.Height);
+    }
+
+    private void Pick(bool zip)
+    {
+        if (busy) return;
+        using var dialog = new OpenFileDialog { Filter=zip ? "ZIP (*.zip)|*.zip" : T("filter"), Title=T("choose.hint"), CheckFileExists=true };
         if (dialog.ShowDialog(this) == DialogResult.OK)
         {
             string path = dialog.FileName;
@@ -97,7 +115,7 @@ internal sealed partial class Studio : Form
     {
         if (busy || closing) return;
         SetBusy(true);
-        try { await PreviewAsync(load()); }
+        try { var item = await Task.Run(load); if (!closing) await PreviewAsync(item); }
         catch (Exception e) { Report(e); SetBusy(false); }
     }
 

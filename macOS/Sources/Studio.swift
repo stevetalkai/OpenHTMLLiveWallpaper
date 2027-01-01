@@ -43,9 +43,9 @@ final class Studio: ObservableObject {
     func choose() {
         guard !busy else { return }
         let panel = NSOpenPanel()
-        panel.canChooseDirectories = false
+        panel.canChooseDirectories = true
         panel.allowsMultipleSelection = false
-        panel.allowedContentTypes = [.html]
+        panel.allowedContentTypes = [.html, .zip, .folder]
         panel.message = text("choose.hint")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         load(url)

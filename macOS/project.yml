@@ -11,11 +11,17 @@ settings:
     ENABLE_HARDENED_RUNTIME: YES
     CODE_SIGN_STYLE: Manual
     CODE_SIGN_IDENTITY: "-"
-    MARKETING_VERSION: "1.0.0"
-    CURRENT_PROJECT_VERSION: 1
+    MARKETING_VERSION: "1.1.0"
+    CURRENT_PROJECT_VERSION: 2
+packages:
+  ZIPFoundation:
+    url: https://github.com/weichsel/ZIPFoundation.git
+    revision: 86fc841708997c5bce8545e23845125f4eb28493
 targets:
   OpenHTMLLiveWallpaper:
     type: application
+    dependencies:
+      - package: ZIPFoundation
     platform: macOS
     sources:
       - Sources
@@ -28,7 +34,11 @@ targets:
       base:
         INFOPLIST_FILE: Info.plist
         # Ad-hoc builds must never claim the signed app's sandbox container.
-        PRODUCT_BUNDLE_IDENTIFIER: io.github.stevetalkai.livewallpaper.local
+        LIVE_BUNDLE_ID: io.github.stevetalkai.livewallpaper.local
+        PRODUCT_BUNDLE_IDENTIFIER: "$(LIVE_BUNDLE_ID)"
+        LIVE_IDENTITY: "-"
+        CODE_SIGN_IDENTITY: "$(LIVE_IDENTITY)"
+        DEVELOPMENT_TEAM: "$(LIVE_TEAM)"
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         ENABLE_APP_SANDBOX: YES
         ENABLE_USER_SELECTED_FILES: readonly

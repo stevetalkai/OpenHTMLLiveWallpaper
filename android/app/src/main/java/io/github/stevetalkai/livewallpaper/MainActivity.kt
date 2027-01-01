@@ -36,7 +36,11 @@ class MainActivity : Activity() {
         library.clean()
         ui = StudioView(this)
         setContentView(ui)
-        ui.choose.setOnClickListener { pick() }
+        ui.choose.setOnClickListener {
+            AlertDialog.Builder(this).setTitle(R.string.choose)
+                .setItems(arrayOf(getString(R.string.file),getString(R.string.folder),getString(R.string.zip))) { _, which -> pick(which) }
+                .show()
+        }
         ui.apply.setOnClickListener { selected?.let(::applyWallpaper) }
         ui.sample.setOnClickListener { preview(library.sample) }
         ui.previous.setOnClickListener { library.custom?.let(::preview) }
@@ -50,17 +54,22 @@ class MainActivity : Activity() {
         preview(library.pending ?: library.active)
     }
 
-    private fun pick() {
+    private fun pick(which: Int) {
+        if (which == 1) {
+            runCatching { startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE),TREE) }
+                .onFailure { showError(R.string.error_unreadable) }
+            return
+        }
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-            .setType("*/*").putExtra(Intent.EXTRA_MIME_TYPES,arrayOf("text/html","application/xhtml+xml","text/plain","application/octet-stream"))
+            .setType("*/*").putExtra(Intent.EXTRA_MIME_TYPES,if (which == 2) arrayOf("application/zip","application/x-zip-compressed","application/octet-stream") else arrayOf("text/html","application/xhtml+xml","text/plain","application/octet-stream"))
         runCatching { startActivityForResult(intent,OPEN) }.onFailure { showError(R.string.error_unreadable) }
     }
 
-    private fun readFile(uri: Uri) {
+    private fun readFile(uri: Uri, folder: Boolean) {
         busy = true
         update()
         worker.execute {
-            val item = runCatching { library.readFile(uri) }
+            val item = runCatching { library.readFile(uri,folder) }
             runOnUiThread {
                 if (isFinishing || isDestroyed) { library.discard(item.getOrNull()); return@runOnUiThread }
                 item.fold({ preview(it) }, {
@@ -154,7 +163,7 @@ class MainActivity : Activity() {
     @Deprecated("System activity result")
     override fun onActivityResult(requestCode:Int, resultCode:Int, data:Intent?) {
         super.onActivityResult(requestCode,resultCode,data)
-        if (requestCode == OPEN && resultCode == RESULT_OK) data?.data?.let(::readFile)
+        if ((requestCode == OPEN || requestCode == TREE) && resultCode == RESULT_OK) data?.data?.let { readFile(it,requestCode == TREE) }
         if (requestCode == APPLY) {
             waiting = false
             val item = library.pending
@@ -192,5 +201,5 @@ class MainActivity : Activity() {
         if (isFinishing) library.discard(selected)
         super.onDestroy()
     }
-    companion object { private const val OPEN=1; private const val APPLY=2 }
+    companion object { private const val OPEN=1; private const val APPLY=2; private const val TREE=3 }
 }

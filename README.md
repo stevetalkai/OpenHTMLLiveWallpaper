@@ -30,7 +30,7 @@ The walkthrough uses the Mac app window with an illustrative chat and desktop. U
 
 1. **Start with a still image.** Choose your own photo or download [Winter Lake](examples/winter-lake/winter-lake.jpg). Send the image and [this prompt](shared/prompt-en.txt) to an AI assistant that can create files.
 2. **Make an animated webpage.** Ask the assistant to embed the image and animation in one `wallpaper.html` file. Open it offline in a browser to check that the image loads and the animation plays.
-3. **Apply the wallpaper.** In the app, select **Choose HTML**, open the file and click **Set as wallpaper**. On Android, confirm the first change in the system preview.
+3. **Apply the wallpaper.** In the app, select **Import…**, open the file and click **Set as wallpaper**. On Android, confirm the first change in the system preview.
 
 **Try Winter Lake now.** Open [wallpaper.html](examples/winter-lake/wallpaper.html) and click **Download raw file** at the top right. The image is already embedded, so you can skip to step 3.
 
@@ -54,10 +54,20 @@ Send [the Winter Lake image](examples/winter-lake/winter-lake.jpg) and this prom
 
 On Windows, the .NET runtime is included. The app uses [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). The EXEs do not have a Windows publisher signature. Check the [SHA-256 checksums](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/SHA256SUMS.txt) before running downloaded files.
 
+## Three ways to import
+
+Click **Import…**. On macOS select the file or folder directly. On Windows and Android choose the source type first.
+
+- **HTML file** for a self-contained page. This option never reads neighboring files.
+- **Wallpaper folder** for a project with separate assets. Select a dedicated directory containing `wallpaper.html` or `index.html`. The page can reference `stars.js` and `css/sky.css`, and the stylesheet can use `../images/hills.svg`.
+- **ZIP archive** for a complete project, optionally inside a wrapper directory. Try [Sunrise ZIP](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/sunrise.zip) or inspect its [source folder](examples/sunrise/).
+
+Only import trusted projects. The app copies supported assets inside the selected folder, so keep private files out. Limit the content to 16 MiB, the ZIP to 24 MiB, and the tree to 1,024 entries and 24 levels. The shallowest entry wins, with `wallpaper.html` preferred in the same folder. Select one project if multiple folders contain entries at the same level. Use UTF-8 and case-sensitive relative paths. Ordinary scripts, stylesheets, images, fonts and local relative `fetch` calls are supported. Network resources, files outside the import, module imports and arbitrary dynamic URL loading are unsupported.
+
 ## Try the built-in Lunar Tide sample
 
 1. Download [wallpaper.html](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/wallpaper.html) or use the built-in **Lunar Tide** sample.
-2. Select **Choose HTML**, then pick your file. Try tapping the water in the preview.
+2. Select **Import…**, then pick your file. Try tapping the water in the preview.
 3. Select **Set as wallpaper**. On Android, confirm the first change in the system picker.
 
 On a computer, the animation runs while the app is open. Close the window to leave playback running. Use the menu bar or system tray to reopen it, stop playback or quit. Desktop clicks go to your icons. On Android, the system wallpaper service keeps playing when the preview closes.
@@ -81,7 +91,7 @@ Choose **Copy AI prompt** and give the prompt plus your own image to a coding as
 Try your own photo with the [fireflies template and embedding guide](docs/Creating.md).
 
 - Use one UTF-8 `.html` or `.htm` file up to 16 MiB. Embed images as data URLs. Inline the styles and scripts.
-- Test in an empty folder with networking off. Links to neighboring files or remote resources do not work in the player.
+- Test in an empty folder with networking off. For separate assets, import the folder or ZIP instead.
 - Adapt to portrait and landscape screens. Use `requestAnimationFrame`. Optional pause and frame-rate controls are described in the [creator guide](docs/Creating.md).
 - Only import trusted files. HTML can run code. The player uses a restricted iframe and blocks external resources. Complex or faulty scripts can still consume CPU and memory. There is no built-in AI service or automatic upload.
 

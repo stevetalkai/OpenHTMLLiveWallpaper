@@ -1,0 +1,6 @@
+body{margin:0;overflow:hidden;background:linear-gradient(#142448,#995381 42%,#fab178 72%,#a75c73);height:100vh}
+#sun{position:absolute;top:46%;left:60%;width:22vmin;aspect-ratio:1;border-radius:50%;background:#fff3bc;box-shadow:0 0 12vmin #ffce86;animation:rise 10s ease-in-out infinite alternate}
+#hills{position:absolute;inset:0;background:url('../images/hills.svg') center bottom/100% 55% no-repeat}
+i{position:absolute;background:white;border-radius:50%;animation:float 6s ease-in-out alternate infinite}
+@keyframes rise{to{transform:translateY(-14vh)}}
+@keyframes float{to{transform:translate(4vw,-7vh);opacity:.1}}

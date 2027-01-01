@@ -2,7 +2,25 @@
 
 把[中文提示词](../shared/prompt-zh.txt)或[英文提示词](../shared/prompt-en.txt)和原图交给自己的 AI 工具。要求交付一个可以直接打开的文件。参考[完整示例《月潮》](../shared/wallpaper.html)。
 
-## 文件要求
+## 多文件壁纸 · Folder and ZIP imports
+
+打开「导入壁纸…」。在 Mac 上直接选择文件或文件夹，在 Windows 和 Android 上先选类型。
+
+- **HTML 文件**适合所有图片、样式和脚本都嵌在网页里的作品。单独选择文件时不会读取旁边的文件。
+- **壁纸文件夹**适合把图片和脚本分开存放的作品。选择专用文件夹，入口页用 `wallpaper.html` 或 `index.html`。可引用同目录的 `stars.js`、子目录的 `css/sky.css`，样式表也可以用 `../images/hills.svg`。
+- **ZIP 压缩包**可以直接导入，允许多包一层目录。试试[《日出》ZIP 示例](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/sunrise.zip)或查看[文件夹结构](../examples/sunrise/)。
+
+只导入可信的作品。应用会复制所选目录中支持的资源，请勿选择包含私人文件的目录。资源合计最多 16 MiB，ZIP 文件最大 24 MiB，最多 1024 项、24 层。优先使用最浅层的入口，同目录下优先使用 `wallpaper.html`。如果多个同层文件夹都有入口，请单独导入其中一个。使用 UTF-8 和相对路径，区分大小写。页面无法访问导入范围以外的文件或网络。支持普通脚本、图片、字体、样式表和相对路径的本地 `fetch`，不支持依赖服务器、模块导入或运行时生成任意资源路径的完整网站。
+
+Click **Import…**. On macOS select the file or folder directly. On Windows and Android choose the source type first.
+
+- **HTML file** for a self-contained page. This option never reads neighboring files.
+- **Wallpaper folder** for a project with separate assets. Select a dedicated directory containing `wallpaper.html` or `index.html`. The page can reference `stars.js` and `css/sky.css`, and the stylesheet can use `../images/hills.svg`.
+- **ZIP archive** for a complete project, optionally inside a wrapper directory. Try [Sunrise ZIP](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/sunrise.zip) or inspect its [source folder](../examples/sunrise/).
+
+Only import trusted projects. The app copies supported assets inside the selected folder, so keep private files out. Limit the content to 16 MiB, the ZIP to 24 MiB, and the tree to 1,024 entries and 24 levels. The shallowest entry wins, with `wallpaper.html` preferred in the same folder. Select one project if multiple folders contain entries at the same level. Use UTF-8 and case-sensitive relative paths. Ordinary scripts, stylesheets, images, fonts and local relative `fetch` calls are supported. Network resources, files outside the import, module imports and arbitrary dynamic URL loading are unsupported.
+
+## 单文件要求
 
 - 单个 UTF-8 网页，后缀为 `.html` 或 `.htm`，上限为 16 MiB。宽屏和竖屏都要测试。
 - 图片、字体使用内嵌数据，例如 `data:image/webp;base64,…`。样式和脚本直接写在文件里。引用本地路径、外部脚本库、网络接口或另一个网页都不能正常工作。
@@ -13,7 +31,7 @@
 
 把照片交给能读取本项目、运行 Python 3 的助手，复制以下请求，把 `lake.jpg` 换成照片的文件名。这个[示例模板](../examples/fireflies.template.html)会保持原图静止，在下半幅画面叠加缓慢飞动、明暗变化的萤火虫。
 
-> 请在 OpenHTMLLiveWallpaper 项目根目录运行下面的命令。把生成的 wallpaper.html 发给我，我会在应用里点「选择 HTML」导入它。
+> 请在 OpenHTMLLiveWallpaper 项目根目录运行下面的命令。把生成的 wallpaper.html 发给我，我会在应用里点「导入壁纸…」导入它。
 
 ```sh
 python3 tools/embed-image.py examples/fireflies.template.html lake.jpg

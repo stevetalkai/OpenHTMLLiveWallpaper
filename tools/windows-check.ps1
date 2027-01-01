@@ -19,6 +19,7 @@ $reason = @{
     14='Missing image was accepted'
     15='Explorer desktop is unavailable'
     16='Desktop attachment failed'
+    17='Folder or ZIP playback failed'
 }
 $code = $process.ExitCode
 if ($code -ne 0) { throw "Player exit code $code. $($reason[$code])" }

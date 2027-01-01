@@ -44,6 +44,36 @@ internal static class PlaybackCheck
                 var again=await Capture(player);
                 if (!still.SequenceEqual(again)) throw new InvalidDataException();
 
+                result=17;
+                var scene=Path.Combine(root,"夕阳");
+                Directory.CreateDirectory(Path.Combine(scene,"css"));
+                File.WriteAllText(Path.Combine(scene,"index.html"),"""
+                    <!doctype html><link rel="stylesheet" href="css/style.css">
+                    <body><img id="art" src="湖.svg"><script src="run.js"></script></body>
+                    """);
+                File.WriteAllText(Path.Combine(scene,"湖.svg"),"""
+                    <svg xmlns="http://www.w3.org/2000/svg" width="35" height="20"><circle r="15" fill="red"/></svg>
+                    """);
+                File.WriteAllText(Path.Combine(scene,"css","style.css"),"body{color:rgb(1, 2, 3);background:url('../湖.svg')}");
+                File.WriteAllText(Path.Combine(scene,"run.js"),"""
+                    window.addEventListener('load',()=>{
+                      const s=getComputedStyle(document.body);
+                      if(s.color!=='rgb(1, 2, 3)' || !s.backgroundImage.includes('blob:') ||
+                         document.getElementById('art').naturalWidth!==35) throw Error('missing asset');
+                    })
+                    """);
+                var archive=Path.Combine(root,"scene.zip");
+                System.IO.Compression.ZipFile.CreateFromDirectory(scene,archive,System.IO.Compression.CompressionLevel.Optimal,true);
+                var items=new[]{Wallpaper.Read(scene),Wallpaper.Read(archive)};
+                Directory.Delete(scene,true);
+                File.Delete(archive);
+                player.Pause(false);
+                foreach(var loaded in items) {
+                    library.Apply(loaded);
+                    library.Open();
+                    if(library.Last()!=loaded) throw new InvalidDataException();
+                    await player.LoadAsync(library.Last());
+                }
                 result=14;
                 bool blocked=false;
                 try { await player.LoadAsync(new Wallpaper("missing.html","<img src='missing.jpg'>")); }
