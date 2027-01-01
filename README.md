@@ -1,24 +1,28 @@
 # Open HTML Live Wallpaper
 
-[简体中文](README.zh-CN.md) · [Downloads](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest) · [Build from source](docs/Build.md)
+[简体中文](README.zh-CN.md) · [Downloads](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest) · [24-second demo](README.md#watch-the-24-second-walkthrough) · [Build from source](docs/Build.md)
 
-Turn one local `wallpaper.html` into a live wallpaper on macOS, Windows or Android. Preview it before applying it. The same file works across all three apps, with no account or wallpaper server.
+Use your AI assistant to turn an image into an animated webpage. Set the same `wallpaper.html` file as your wallpaper on macOS, Windows or Android. The app works offline and never asks for an account or uploads your image.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="examples/winter-lake/winter-lake.jpg">
-  <img src="docs/winter-lake-en.webp" width="100%" alt="Five steps from a still landscape to a live desktop. Send the image and prompt to an AI assistant, preview the result, select wallpaper.html in the app and apply it to see snowfall, chimney smoke and reflections.">
+  <source media="(max-width: 740px) and (prefers-reduced-motion: reduce)" srcset="docs/flow/en-mobile-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/flow/en-wide-still.webp">
+  <source media="(max-width: 740px)" srcset="docs/flow/en-mobile.webp">
+  <img src="docs/flow/en-wide.webp" width="100%" alt="Start with a still image, turn it into an animated HTML file with an AI assistant, then set it as your wallpaper in the app.">
 </picture>
 
-**Try Winter Lake from the demo.** [Open wallpaper.html](examples/winter-lake/wallpaper.html), click **Download raw file** at the top right, then select **Choose HTML** in the app. The image is embedded in the file.
+1. **Start with a still image.** Choose your own photo or download [Winter Lake](examples/winter-lake/winter-lake.jpg). Send the image and [this prompt](shared/prompt-en.txt) to an AI assistant that can create files.
+2. **Make an animated webpage.** Ask the assistant to embed the image and animation in one `wallpaper.html` file. Open it offline in a browser to check that the image loads and the animation plays.
+3. **Apply the wallpaper.** In the app, select **Choose HTML**, open the file and click **Set as wallpaper**. On Android, confirm the first change in the system preview.
+
+**Try Winter Lake now.** Open [wallpaper.html](examples/winter-lake/wallpaper.html) and click **Download raw file** at the top right. The image is already embedded, so you can skip to step 3.
 
 <details>
 <summary>Get the still image and AI prompt</summary>
 
-Give [the Winter Lake image](examples/winter-lake/winter-lake.jpg) or your own picture to an AI assistant that can create files.
+Send [the Winter Lake image](examples/winter-lake/winter-lake.jpg) and this prompt to your AI assistant.
 
 > Add falling snow, chimney smoke and shimmering reflections on the lake. Keep the mountains and cabin still. Return one offline file named wallpaper.html. Embed the image, styles and scripts. Support portrait and landscape and keep the result under 16 MiB.
-
-The chat is an example. Use any assistant you like. The app never uploads your picture. The walkthrough shows the Mac app window on an illustrated desktop. Your desktop layout may differ.
 
 </details>
 
@@ -33,7 +37,16 @@ The chat is an example. Use any assistant you like. The app never uploads your p
 
 On Windows, the .NET runtime is included. The app uses [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). The EXEs do not have a Windows publisher signature. Check the [SHA-256 checksums](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/SHA256SUMS.txt) before running downloaded files.
 
-## Try it
+## Watch the 24-second walkthrough
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="examples/winter-lake/winter-lake.jpg">
+  <img src="docs/winter-lake-en.webp" width="100%" alt="Five steps from a still landscape to a live desktop. Send the image and prompt to an AI assistant, preview the result, select wallpaper.html in the app and apply it to see snowfall, chimney smoke and reflections.">
+</picture>
+
+The walkthrough uses the Mac app window with an illustrative chat and desktop. Use any AI assistant you like.
+
+## Try the built-in Lunar Tide sample
 
 1. Download [wallpaper.html](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/wallpaper.html) or use the built-in **Lunar Tide** sample.
 2. Select **Choose HTML**, then pick your file. Try tapping the water in the preview.

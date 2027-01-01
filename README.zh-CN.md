@@ -1,24 +1,28 @@
 # HTML 动态壁纸
 
-[English](README.md) · [下载最新版](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest) · [编译和测试](docs/Build.md)
+[English](README.md) · [下载最新版](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest) · [24 秒演示](README.zh-CN.md#24-秒操作演示) · [编译和测试](docs/Build.md)
 
-在应用里选一个 `wallpaper.html` 文件，预览后点「设为壁纸」。同一份作品可以在 Mac、Windows 和安卓上播放。无需注册账号，也不用把作品上传到服务器。
+用 AI 助手把一张图片做成会动的网页，再用本应用把它设为壁纸。Mac、Windows 和安卓都能播放同一个 `wallpaper.html` 文件。应用无需注册，也不会上传图片。
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="examples/winter-lake/winter-lake.jpg">
-  <img src="docs/winter-lake-zh.webp" width="100%" alt="从一张风景图到动态桌面的五步演示。把图片和提示词发给 AI，预览生成的网页，在应用中选择 wallpaper.html 并设为壁纸，最后看到落雪、炊烟和湖光。">
+  <source media="(max-width: 740px) and (prefers-reduced-motion: reduce)" srcset="docs/flow/zh-mobile-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/flow/zh-wide-still.webp">
+  <source media="(max-width: 740px)" srcset="docs/flow/zh-mobile.webp">
+  <img src="docs/flow/zh-wide.webp" width="100%" alt="从静态图片到动态壁纸。把照片和提示词交给 AI，生成一个离线网页，在应用里选中它并设为壁纸。">
 </picture>
 
-**试用片中的《冬湖》**　[打开 wallpaper.html 文件页](examples/winter-lake/wallpaper.html)，点右上角的下载图标保存，再在应用里点「选择 HTML」导入。图片已经嵌入网页，只需这一个文件。
+1. **准备静态图。** 选一张自己的照片，或下载[《冬湖》原图](examples/winter-lake/winter-lake.jpg)。把图片和[提示词](shared/prompt-zh.txt)一起发给能生成文件的 AI 助手。
+2. **生成会动的 HTML。** 让 AI 把图片和动画放进同一个 `wallpaper.html` 文件。断网后用浏览器打开，确认图片能显示、动画能播放。
+3. **设为动态壁纸。** 在应用里点「选择 HTML」，打开这个文件，预览后点「设为壁纸」。安卓首次设置时还需在系统预览页确认。
+
+**直接试用《冬湖》**　打开 [wallpaper.html 文件页](examples/winter-lake/wallpaper.html)，点右上角的下载图标。原图已嵌入文件，保存后直接做第 3 步。
 
 <details>
 <summary>查看原图和演示里的 AI 提示词</summary>
 
-把[《冬湖》静态图](examples/winter-lake/winter-lake.jpg)或你自己的图片，连同下面的提示词交给能生成文件的 AI 助手。
+可以把这段提示词和[《冬湖》原图](examples/winter-lake/winter-lake.jpg)一起发给 AI。
 
 > 让雪花飘落，炊烟缓缓升起，湖面灯光随水波闪动。保持山和小屋不动，生成一个能离线播放的 wallpaper.html。请把原图、样式和脚本全部嵌入文件，适配横屏和竖屏，文件不超过 16 MiB。
-
-动画中展示的是对话示例。你可以使用自己喜欢的 AI 助手，应用不会上传图片。演示使用了 Mac 版应用窗口和模拟的桌面，实际的桌面布局取决于设备。
 
 </details>
 
@@ -33,7 +37,16 @@
 
 Windows 版已包含 .NET 运行环境，显示网页需要微软的 [WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。Windows 版没有发行者数字签名，系统可能显示提示。请从项目发布页下载，并核对[文件校验值](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/SHA256SUMS.txt)。
 
-## 第一次使用
+## 24 秒操作演示
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="examples/winter-lake/winter-lake.jpg">
+  <img src="docs/winter-lake-zh.webp" width="100%" alt="从一张风景图到动态桌面的五步演示。把图片和提示词发给 AI，预览生成的网页，在应用中选择 wallpaper.html 并设为壁纸，最后看到落雪、炊烟和湖光。">
+</picture>
+
+演示使用 Mac 版应用窗口，AI 对话和桌面布局为示意。你可以选用自己的 AI 助手。
+
+## 试用内置示例《月潮》
 
 1. 下载[示例文件 wallpaper.html](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/wallpaper.html)，也可以直接使用内置的《月潮》。
 2. 打开应用，点「选择 HTML」，找到下载的文件。试试在预览里点击水面。
