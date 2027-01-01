@@ -18,6 +18,14 @@
   <img src="docs/winter-lake-zh.webp" width="100%" alt="从一张风景图到动态桌面的五步演示。把图片和提示词发给 AI，预览生成的网页，在应用中选择 wallpaper.html 并设为壁纸，最后看到落雪、炊烟和湖光。">
 </picture>
 
+<p align="center">
+  <a href="https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/OpenHTMLLiveWallpaper-macOS.dmg"><img src="docs/download/macos.svg" width="238" alt="下载 macOS 13+ DMG"></a>
+  <a href="https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/OpenHTMLLiveWallpaper-win-x64.exe"><img src="docs/download/windows.svg" width="238" alt="下载 Windows 11 · x64 EXE"></a>
+  <a href="https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/OpenHTMLLiveWallpaper-android.apk"><img src="docs/download/android.svg" width="238" alt="下载 Android 8.0+ APK"></a>
+</p>
+
+使用骁龙等 ARM 芯片的 Windows 电脑，请下载 [ARM64 版 EXE](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/OpenHTMLLiveWallpaper-win-arm64.exe)。
+
 演示使用 Mac 版应用窗口，AI 对话和桌面布局为示意。你可以选用自己的 AI 助手。
 
 1. **准备静态图。** 选一张自己的照片，或下载[《冬湖》原图](examples/winter-lake/winter-lake.jpg)。把图片和[提示词](shared/prompt-zh.txt)一起发给能生成文件的 AI 助手。

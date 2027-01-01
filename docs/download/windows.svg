@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="238" height="76" viewBox="0 0 238 76">
+  <title>Download Windows EXE</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#1265d8"/>
+      <stop offset="1" stop-color="#0746aa"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="2" width="236" height="72" rx="15" fill="url(#bg)" stroke="#ffffff" stroke-opacity=".36"/>
+  <g transform="translate(14 18)" fill="white"><path d="M4 4h15v15H4zm18 0h15v15H22zM4 22h15v15H4zm18 0h15v15H22z"/></g>
+  <g fill="white" font-family="Arial,Helvetica,sans-serif">
+    <text x="67" y="35" font-size="22" font-weight="bold">Windows</text>
+    <text x="68" y="56" font-size="14" font-weight="bold" opacity=".93">11 · x64 · EXE</text>
+  </g>
+  <path d="M205 26v16m-7-7 7 7 7-7m-17 10v5h20v-5" stroke="white" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

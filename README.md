@@ -18,6 +18,14 @@ Use your AI assistant to turn an image into an animated webpage. Set the same `w
   <img src="docs/winter-lake-en.webp" width="100%" alt="Five steps from a still landscape to a live desktop. Send the image and prompt to an AI assistant, preview the result, select wallpaper.html in the app and apply it to see snowfall, chimney smoke and reflections.">
 </picture>
 
+<p align="center">
+  <a href="https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/OpenHTMLLiveWallpaper-macOS.dmg"><img src="docs/download/macos.svg" width="238" alt="Download macOS 13+ DMG"></a>
+  <a href="https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/OpenHTMLLiveWallpaper-win-x64.exe"><img src="docs/download/windows.svg" width="238" alt="Download Windows 11 · x64 EXE"></a>
+  <a href="https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/OpenHTMLLiveWallpaper-android.apk"><img src="docs/download/android.svg" width="238" alt="Download Android 8.0+ APK"></a>
+</p>
+
+For Windows on ARM, including Snapdragon PCs, download the [ARM64 EXE](https://github.com/stevetalkai/OpenHTMLLiveWallpaper/releases/latest/download/OpenHTMLLiveWallpaper-win-arm64.exe).
+
 The walkthrough uses the Mac app window with an illustrative chat and desktop. Use any AI assistant you like.
 
 1. **Start with a still image.** Choose your own photo or download [Winter Lake](examples/winter-lake/winter-lake.jpg). Send the image and [this prompt](shared/prompt-en.txt) to an AI assistant that can create files.

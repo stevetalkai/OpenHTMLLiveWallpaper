@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="238" height="76" viewBox="0 0 238 76">
+  <title>Download macOS DMG</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#6549ce"/>
+      <stop offset="1" stop-color="#4631a1"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="2" width="236" height="72" rx="15" fill="url(#bg)" stroke="#ffffff" stroke-opacity=".36"/>
+  <g transform="translate(14 18)" fill="white"><path d="M22 9C22 5 25 2 30 1c0 4-3 8-8 8Zm12 4c-5-6-10-2-13-2s-8-4-13 1C-1 20 9 39 15 39c3 0 4-2 7-2s5 2 7 2c4 0 7-6 9-10-7-3-9-11-4-16Z"/></g>
+  <g fill="white" font-family="Arial,Helvetica,sans-serif">
+    <text x="67" y="35" font-size="22" font-weight="bold">macOS</text>
+    <text x="68" y="56" font-size="14" font-weight="bold" opacity=".93">13+ · DMG</text>
+  </g>
+  <path d="M205 26v16m-7-7 7 7 7-7m-17 10v5h20v-5" stroke="white" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
